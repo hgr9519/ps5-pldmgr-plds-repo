@@ -20,12 +20,17 @@ jobs:
           python3 - << 'EOF'
           import json, urllib.request, hashlib
 
-          # Lista de payloads a vigilar (fácil de ampliar en el futuro)
+          # Lista de payloads a vigilar
           WATCHLIST = [
               {
                   "id": "nexhen-ps5",
                   "repo": "ItsJokerZz/nexHEN",
                   "asset_name": "nexHEN-PS5.elf"
+              },
+              {
+                  "id": "ps5-mvfg-auto",
+                  "repo": "Swordpdf/ps5-mvfg",
+                  "asset_name": "auto-mvfg120.elf"
               }
           ]
 
