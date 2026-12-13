@@ -1,0 +1,19 @@
+{
+  "name": "nexHEN Repo",
+  "payloads": [
+    {
+      "id": "nexhen-ps5",
+      "name": "nexHEN",
+      "filename": "nexHEN-PS5.elf",
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/latest/download/nexHEN-PS5.elf",
+      "description": "nexHEN Homebrew Enabler for PS5",
+      "version": "v0.0.0",
+      "last_update": "2026-12-13",
+      "category": "Homebrew Enabler",
+      "checksum": "",
+      "author": "ItsJokerZz",
+      "details_url": "https://raw.githubusercontent.com/ItsJokerZz/nexHEN/main/README.md",
+      "source": "https://github.com/ItsJokerZz/nexHEN"
+    }
+  ]
+}
