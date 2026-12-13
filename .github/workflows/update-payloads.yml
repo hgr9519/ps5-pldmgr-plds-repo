@@ -1,0 +1,80 @@
+name: Update PS5 Payloads JSON
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Revisa cada 3 horas
+  workflow_dispatch: # Permite ejecutarlo manualmente con un botón
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Check and update payloads
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, hashlib
+
+          # Lista de payloads a vigilar (fácil de ampliar en el futuro)
+          WATCHLIST = [
+              {
+                  "id": "nexhen-ps5",
+                  "repo": "ItsJokerZz/nexHEN",
+                  "asset_name": "nexHEN-PS5.elf"
+              }
+          ]
+
+          with open("payloads.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          updated = False
+
+          for item in WATCHLIST:
+              api_url = f"https://api.github.com/repos/{item['repo']}/releases/latest"
+              req = urllib.request.Request(api_url, headers={"User-Agent": "PS5-Payload-Updater"})
+              with urllib.request.urlopen(req) as resp:
+                  rel = json.loads(resp.read().decode())
+
+              tag = rel["tag_name"]
+              pub_date = rel["published_at"][:10]
+              asset_url = next(
+                  (a["browser_download_url"] for a in rel["assets"] if a["name"] == item["asset_name"]),
+                  None
+              )
+
+              if not asset_url:
+                  print(f"Asset {item['asset_name']} no encontrado en {item['repo']}")
+                  continue
+
+              for p in data["payloads"]:
+                  if p["id"] == item["id"]:
+                      if p["version"] != tag or not p["checksum"]:
+                          print(f"Actualizando {p['name']} a {tag}...")
+                          elf_bytes = urllib.request.urlopen(asset_url).read()
+                          sha256 = hashlib.sha256(elf_bytes).hexdigest()
+
+                          p["version"] = tag
+                          p["last_update"] = pub_date
+                          p["url"] = asset_url
+                          p["checksum"] = sha256
+                          updated = True
+                      else:
+                          print(f"{p['name']} ya está al día ({tag}).")
+
+          if updated:
+              with open("payloads.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, indent=2, ensure_ascii=False)
+                  f.write("\n")
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add payloads.json
+          git diff --staged --quiet || (git commit -m "chore: update payloads.json" && git push)
