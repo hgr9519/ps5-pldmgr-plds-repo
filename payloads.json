@@ -19,16 +19,15 @@
       "id": "ps5-mvfg-auto",
       "name": "MVFG Auto-Launcher",
       "filename": "auto-mvfg120.elf",
-      "url": "",
+      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
       "description": "Auto-launcher for PS5 & PS5 Pro frame generation (arms at every game launch)",
-      "version": "v0.0.0",
-      "last_update": "2026-12-13",
+      "version": "v0.9",
+      "last_update": "2026-12-04",
       "category": "Game Patches",
-      "checksum": "",
+      "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e",
       "author": "Swordpdf",
       "details_url": "https://raw.githubusercontent.com/Swordpdf/ps5-mvfg/main/README.md",
       "source": "https://github.com/Swordpdf/ps5-mvfg"
     }
   ]
 }
-
