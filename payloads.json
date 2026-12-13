@@ -14,6 +14,21 @@
       "author": "ItsJokerZz",
       "details_url": "https://raw.githubusercontent.com/ItsJokerZz/nexHEN/main/README.md",
       "source": "https://github.com/ItsJokerZz/nexHEN"
+    },
+    {
+      "id": "ps5-mvfg-auto",
+      "name": "MVFG Auto-Launcher",
+      "filename": "auto-mvfg120.elf",
+      "url": "",
+      "description": "Auto-launcher for PS5 & PS5 Pro frame generation (arms at every game launch)",
+      "version": "v0.0.0",
+      "last_update": "2026-12-13",
+      "category": "Game Patches",
+      "checksum": "",
+      "author": "Swordpdf",
+      "details_url": "https://raw.githubusercontent.com/Swordpdf/ps5-mvfg/main/README.md",
+      "source": "https://github.com/Swordpdf/ps5-mvfg"
     }
   ]
 }
+
