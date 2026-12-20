@@ -38,6 +38,21 @@ jobs:
                   "repo": "Swordpdf/ps5-fgng",
                   "asset_prefix": "ps5-fg-ng-",
                   "include_suffix": "-lsfg4.elf"
+              },
+              {
+                  "id": "poords4",
+                  "repo": "ItsBlurf/PoorDS4",
+                  "asset_name": "PoorDS4.elf"
+              },
+              {
+                  "id": "poords4-status",
+                  "repo": "ItsBlurf/PoorDS4",
+                  "asset_name": "PoorDS4-status.elf"
+              },
+              {
+                  "id": "poords4-stop",
+                  "repo": "ItsBlurf/PoorDS4",
+                  "asset_name": "PoorDS4-stop.elf"
               }
           ]
 
