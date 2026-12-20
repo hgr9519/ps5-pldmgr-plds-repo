@@ -56,6 +56,34 @@
       "author": "ItsBlurf",
       "details_url": "https://raw.githubusercontent.com/ItsBlurf/PoorDS4/main/README.md",
       "source": "https://github.com/ItsBlurf/PoorDS4"
+    },
+    {
+      "id": "poords4-status",
+      "name": "PoorDS4 Status",
+      "filename": "PoorDS4-status.elf",
+      "url": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.3.0/PoorDS4-status.elf",
+      "description": "Export PoorDS4 controller and bridge diagnostics",
+      "version": "v0.3.0",
+      "last_update": "2026-12-20",
+      "category": "Utilities",
+      "checksum": "cb20534d803606af93516169217a027048d191e18f8eff584bda97f0215cbe42",
+      "author": "ItsBlurf",
+      "details_url": "https://raw.githubusercontent.com/ItsBlurf/PoorDS4/main/README.md",
+      "source": "https://github.com/ItsBlurf/PoorDS4"
+    },
+    {
+      "id": "poords4-stop",
+      "name": "PoorDS4 Stop",
+      "filename": "PoorDS4-stop.elf",
+      "url": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.3.0/PoorDS4-stop.elf",
+      "description": "Stop the running PoorDS4 bridge cleanly",
+      "version": "v0.3.0",
+      "last_update": "2026-12-20",
+      "category": "Utilities",
+      "checksum": "fab1ad04daf8346e5952c115f3a08621598d29e222ff80e328a14e73a0f968c8",
+      "author": "ItsBlurf",
+      "details_url": "https://raw.githubusercontent.com/ItsBlurf/PoorDS4/main/README.md",
+      "source": "https://github.com/ItsBlurf/PoorDS4"
     }
   ]
 }
