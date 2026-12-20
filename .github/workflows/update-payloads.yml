@@ -29,8 +29,15 @@ jobs:
               },
               {
                   "id": "ps5-mvfg-auto",
-                  "repo": "Swordpdf/ps5-mvfg",
-                  "asset_name": "auto-mvfg120.elf"
+                  "repo": "Swordpdf/ps5-fgng",
+                  "asset_prefix": "ps5-fg-ng-",
+                  "exclude_suffix": "-lsfg4.elf"
+              },
+              {
+                  "id": "ps5-fgng-lsfg4",
+                  "repo": "Swordpdf/ps5-fgng",
+                  "asset_prefix": "ps5-fg-ng-",
+                  "include_suffix": "-lsfg4.elf"
               }
           ]
 
@@ -47,22 +54,42 @@ jobs:
 
               tag = rel["tag_name"]
               pub_date = rel["published_at"][:10]
-              asset_url = next(
-                  (a["browser_download_url"] for a in rel["assets"] if a["name"] == item["asset_name"]),
-                  None
-              )
 
-              if not asset_url:
-                  print(f"Asset {item['asset_name']} no encontrado en {item['repo']}")
+              if "asset_name" in item:
+                  asset = next(
+                      (a for a in rel["assets"] if a["name"] == item["asset_name"]),
+                      None
+                  )
+              else:
+                  prefix = item.get("asset_prefix", "")
+                  incl = item.get("include_suffix", "")
+                  excl = item.get("exclude_suffix", "")
+                  asset = next(
+                      (
+                          a for a in rel["assets"]
+                          if a["name"].endswith(".elf")
+                          and a["name"].startswith(prefix)
+                          and (not incl or a["name"].endswith(incl))
+                          and (not excl or not a["name"].endswith(excl))
+                      ),
+                      None
+                  )
+
+              if not asset:
+                  print(f"Asset no encontrado para {item['id']} en {item['repo']}")
                   continue
+
+              asset_url = asset["browser_download_url"]
+              asset_filename = asset["name"]
 
               for p in data["payloads"]:
                   if p["id"] == item["id"]:
                       if p["version"] != tag or not p["checksum"]:
-                          print(f"Actualizando {p['name']} a {tag}...")
+                          print(f"Actualizando {p['name']} a {tag} ({asset_filename})...")
                           elf_bytes = urllib.request.urlopen(asset_url).read()
                           sha256 = hashlib.sha256(elf_bytes).hexdigest()
 
+                          p["filename"] = asset_filename
                           p["version"] = tag
                           p["last_update"] = pub_date
                           p["url"] = asset_url
