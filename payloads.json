@@ -42,6 +42,20 @@
       "author": "Swordpdf",
       "details_url": "https://raw.githubusercontent.com/Swordpdf/ps5-fgng/main/README.md",
       "source": "https://github.com/Swordpdf/ps5-fgng"
+    },
+    {
+      "id": "poords4",
+      "name": "PoorDS4",
+      "filename": "PoorDS4.elf",
+      "url": "https://github.com/ItsBlurf/PoorDS4/releases/download/v0.3.0/PoorDS4.elf",
+      "description": "Use DualShock 4 controllers on PS5 games and homebrew (L1+R1+L2+R2 to reset)",
+      "version": "v0.3.0",
+      "last_update": "2026-12-20",
+      "category": "Utilities",
+      "checksum": "713ccc43852b30c9b4022b82cad0c13a1abf0802c8b8079f0df9687392a2c194",
+      "author": "ItsBlurf",
+      "details_url": "https://raw.githubusercontent.com/ItsBlurf/PoorDS4/main/README.md",
+      "source": "https://github.com/ItsBlurf/PoorDS4"
     }
   ]
 }
